@@ -1,0 +1,10 @@
+{
+  "name": "Taman Cilik — Belajar Bersama Kiki",
+  "short_name": "Taman Cilik",
+  "description": "Aplikasi edukasi interaktif Bahasa Indonesia untuk anak usia 3 tahun.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFDF7",
+  "theme_color": "#5AA9E6"
+}

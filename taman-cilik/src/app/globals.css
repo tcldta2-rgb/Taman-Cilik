@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-fredoka: "Arial Rounded MT Bold", "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+    --font-nunito: "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+    --bg-cream: #fffdf7;
+    --bg-sky: #eff8ff;
+    --ink-primary: #2d3142;
+    --ink-soft: #5c6378;
+    --accent-coral: #ff7b6b;
+    --accent-sunny: #ffd166;
+    --accent-mint: #4ecdc4;
+    --accent-sky: #5aa9e6;
+    --accent-berry: #9b72cf;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-cream);
+    color: var(--ink-primary);
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    overscroll-behavior-y: contain;
+  }
+}
+
+.tactile-card {
+  border-radius: 1.75rem;
+  border-width: 3px;
+  box-shadow: 0 8px 0 rgba(45, 49, 66, 0.08), 0 12px 24px rgba(45, 49, 66, 0.06);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tactile-card:active {
+  transform: translateY(4px);
+  box-shadow: 0 3px 0 rgba(45, 49, 66, 0.08), 0 6px 12px rgba(45, 49, 66, 0.05);
+}
+
+.tactile-btn {
+  border-radius: 9999px;
+  box-shadow: 0 5px 0 rgba(45, 49, 66, 0.16);
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.tactile-btn:hover {
+  filter: brightness(1.03);
+}
+
+.tactile-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(45, 49, 66, 0.16);
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.4s ease-in-out infinite;
+}
+
+@keyframes wiggleGentle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-3deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+}
+
+.animate-wiggle {
+  animation: wiggleGentle 2.8s ease-in-out infinite;
+}

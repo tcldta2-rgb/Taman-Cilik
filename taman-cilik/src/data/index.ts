@@ -1,0 +1,63 @@
+import { Activity, CategoryId } from "@/types/curriculum";
+import { NUMBERS_ACTIVITIES } from "@/data/activities/numbers";
+import { LITERACY_ACTIVITIES } from "@/data/activities/literacy";
+import { SHAPES_COLORS_ACTIVITIES } from "@/data/activities/shapes-colors";
+import { LOGIC_ACTIVITIES } from "@/data/activities/logic";
+import { PATTERNS_ACTIVITIES } from "@/data/activities/patterns";
+import { FINE_MOTOR_ACTIVITIES } from "@/data/activities/fine-motor";
+import { MY_WORLD_ACTIVITIES } from "@/data/activities/my-world";
+import { EMOTIONS_ACTIVITIES } from "@/data/activities/emotions";
+
+export const ALL_ACTIVITIES: Activity[] = [
+  ...NUMBERS_ACTIVITIES,
+  ...LITERACY_ACTIVITIES,
+  ...SHAPES_COLORS_ACTIVITIES,
+  ...LOGIC_ACTIVITIES,
+  ...PATTERNS_ACTIVITIES,
+  ...FINE_MOTOR_ACTIVITIES,
+  ...MY_WORLD_ACTIVITIES,
+  ...EMOTIONS_ACTIVITIES,
+];
+
+export function getActivityById(id: string): Activity | undefined {
+  return ALL_ACTIVITIES.find((a) => a.id === id);
+}
+
+export function getActivitiesByCategory(categoryId: CategoryId): Activity[] {
+  return ALL_ACTIVITIES.filter((a) => a.category === categoryId);
+}
+
+export function getNextActivityInCategory(currentId: string): Activity | undefined {
+  const current = getActivityById(currentId);
+  if (!current) return undefined;
+  const list = getActivitiesByCategory(current.category);
+  const idx = list.findIndex((a) => a.id === currentId);
+  if (idx === -1 || idx + 1 >= list.length) return undefined;
+  return list[idx + 1];
+}
+
+/**
+ * Picks 3 varied activities for "Belajar Hari Ini" (Daily Learning)
+ * deterministically per calendar date, preferring uncompleted activities if provided.
+ */
+export function getDailyActivities(completedIds: string[] = []): Activity[] {
+  const uncompleted = ALL_ACTIVITIES.filter((a) => !completedIds.includes(a.id));
+  const pool = uncompleted.length >= 3 ? uncompleted : ALL_ACTIVITIES;
+
+  const today = new Date();
+  const daySeed =
+    today.getFullYear() * 1000 + (today.getMonth() + 1) * 32 + today.getDate();
+
+  const picked: Activity[] = [];
+  const usedCategories = new Set<CategoryId>();
+
+  for (let i = 0; i < pool.length && picked.length < 3; i++) {
+    const candidate = pool[(daySeed + i * 7) % pool.length];
+    if (!usedCategories.has(candidate.category) || pool.length <= 3) {
+      picked.push(candidate);
+      usedCategories.add(candidate.category);
+    }
+  }
+
+  return picked;
+}
