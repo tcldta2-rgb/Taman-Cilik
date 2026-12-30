@@ -20,3 +20,24 @@ export function shuffleArray<T>(items: T[]): T[] {
   }
   return copy;
 }
+
+/** Kalimat pujian umum yang bergilir agar anak tidak mendengar kalimat yang sama terus-menerus. */
+export const PRAISE_VARIANTS: string[] = [
+  "Hebat sekali!",
+  "Pintar! Kamu berhasil!",
+  "Wah, tepat sekali!",
+  "Asyik! Jawabanmu benar!",
+  "Kamu hebat, teruskan ya!",
+  "Yeay! Betul sekali!",
+  "Bagus! Kiki senang melihatnya!",
+  "Mantap! Kamu pintar!",
+];
+
+/**
+ * Langkah genap memakai kalimat khas aktivitas; langkah ganjil memakai pujian umum bergilir.
+ * Dengan begitu tiap ronde yang benar terdengar sedikit berbeda.
+ */
+export function praiseFor(activityMessage: string, step: number): string {
+  if (step % 2 === 0) return activityMessage;
+  return PRAISE_VARIANTS[Math.floor(step / 2) % PRAISE_VARIANTS.length];
+}
