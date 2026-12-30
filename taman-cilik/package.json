@@ -8,7 +8,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "prebuild": "node scripts/generate-catalog.cjs",
+    "typecheck": "tsc --noEmit && node scripts/check-content.cjs",
+    "check:content": "node scripts/check-content.cjs",
+    "validate:content": "node scripts/check-content.cjs",
+    "generate:catalog": "node scripts/generate-catalog.cjs"
   },
   "dependencies": {
     "framer-motion": "^12.4.7",

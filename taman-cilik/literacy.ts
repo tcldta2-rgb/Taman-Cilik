@@ -1,0 +1,317 @@
+import { Activity } from "@/types/curriculum";
+
+export const LITERACY_ACTIVITIES: Activity[] = [
+  {
+    id: "literacy-001",
+    category: "literacy",
+    title: "A untuk Apel",
+    level: 1,
+    instruction: "Ayo kenalan dengan huruf A dan benda yang berawalan A!",
+    thumbnail: "apple",
+    gameType: "tap-answer",
+    rounds: [
+      {
+        question: "Huruf A untuk gambar yang mana ya?",
+        visual: { kind: "letter", letter: "A", color: "#FF595E" },
+        options: [
+          { id: "apel", label: "Apel", illustration: "apple" },
+          { id: "bola", label: "Bola", illustration: "ball" },
+          { id: "ikan", label: "Ikan", illustration: "fish" },
+        ],
+        correctId: "apel",
+      },
+      {
+        question: "B untuk apa ya?",
+        visual: { kind: "letter", letter: "B", color: "#5AA9E6" },
+        options: [
+          { id: "pisang", label: "Pisang", illustration: "banana" },
+          { id: "bola", label: "Bola", illustration: "ball" },
+          { id: "kucing", label: "Kucing", illustration: "cici-cat" },
+        ],
+        correctId: "bola",
+      },
+    ],
+    feedbackCorrect: "Hebat! A untuk Apel dan B untuk Bola!",
+    feedbackIncorrect: "Coba dengarkan bunyi awalnya: A... Apel!",
+    hintText: "Apel dimulai dengan huruf A!",
+  },
+  {
+    id: "literacy-002",
+    category: "literacy",
+    title: "Temukan Huruf Kembar",
+    level: 1,
+    instruction: "Ayo cari huruf yang bentuknya sama persis!",
+    thumbnail: "book",
+    gameType: "tap-answer",
+    rounds: [
+      {
+        question: "Mana huruf yang sama dengan huruf A ini?",
+        visual: { kind: "letter", letter: "A", color: "#FF7B6B" },
+        options: [
+          { id: "b", label: "Huruf B", letter: "B", color: "#5AA9E6" },
+          { id: "a", label: "Huruf A", letter: "A", color: "#FF7B6B" },
+          { id: "c", label: "Huruf C", letter: "C", color: "#4ECDC4" },
+        ],
+        correctId: "a",
+      },
+      {
+        question: "Sekarang cari huruf yang sama dengan M!",
+        visual: { kind: "letter", letter: "M", color: "#9B72CF" },
+        options: [
+          { id: "m", label: "Huruf M", letter: "M", color: "#9B72CF" },
+          { id: "s", label: "Huruf S", letter: "S", color: "#FFB703" },
+          { id: "o", label: "Huruf O", letter: "O", color: "#3BB273" },
+        ],
+        correctId: "m",
+      },
+    ],
+    feedbackCorrect: "Jeli sekali! Kamu menemukan huruf yang sama!",
+    feedbackIncorrect: "Lihat garis bentuk huruf di kotak atas ya!",
+  },
+  {
+    id: "literacy-003",
+    category: "literacy",
+    title: "Dengar & Pilih Gambar",
+    level: 1,
+    instruction: "Dengarkan kata yang diucapkan, lalu ketuk gambarnya!",
+    thumbnail: "kiki-bunny",
+    gameType: "listen-choose",
+    rounds: [
+      {
+        question: "Dengarkan lalu ketuk gambar yang tepat!",
+        spokenText: "Ini adalah Kelinci",
+        options: [
+          { id: "kelinci", label: "Kelinci", illustration: "kiki-bunny" },
+          { id: "bebek", label: "Bebek", illustration: "sisi-duck" },
+          { id: "sapi", label: "Sapi", illustration: "cow" },
+        ],
+        correctId: "kelinci",
+      },
+      {
+        question: "Dengarkan kata berikutnya!",
+        spokenText: "Ini adalah Pisang",
+        options: [
+          { id: "tomat", label: "Tomat", illustration: "tomato" },
+          { id: "pisang", label: "Pisang", illustration: "banana" },
+          { id: "wortel", label: "Wortel", illustration: "carrot" },
+        ],
+        correctId: "pisang",
+      },
+    ],
+    feedbackCorrect: "Telingamu tajam sekali! Jawabanmu benar!",
+    feedbackIncorrect: "Ketuk tombol speaker biru untuk mendengarkan sekali lagi!",
+  },
+  {
+    id: "literacy-004",
+    category: "literacy",
+    title: "Suara Huruf Awal B & C",
+    level: 2,
+    instruction: "Dengarkan bunyi huruf dan pilih benda yang sesuai!",
+    thumbnail: "bird",
+    gameType: "listen-choose",
+    rounds: [
+      {
+        question: "Mana gambar yang berawalan huruf B?",
+        spokenText: "Beh... untuk Burung!",
+        displayLetter: "B",
+        options: [
+          { id: "burung", label: "Burung", illustration: "bird" },
+          { id: "apel", label: "Apel", illustration: "apple" },
+          { id: "gajah", label: "Gajah", illustration: "elephant" },
+        ],
+        correctId: "burung",
+      },
+      {
+        question: "Mana gambar yang berawalan huruf K?",
+        spokenText: "Kah... untuk Kucing!",
+        displayLetter: "K",
+        options: [
+          { id: "kucing", label: "Kucing", illustration: "cici-cat" },
+          { id: "bebek", label: "Bebek", illustration: "sisi-duck" },
+          { id: "singa", label: "Singa", illustration: "lion" },
+        ],
+        correctId: "kucing",
+      },
+    ],
+    feedbackCorrect: "Pintar! B untuk Burung dan K untuk Kucing!",
+    feedbackIncorrect: "Ucapkan pelan-pelan kata pada gambarnya ya!",
+  },
+  {
+    id: "literacy-005",
+    category: "literacy",
+    title: "Pasangkan Huruf & Gambar",
+    level: 2,
+    instruction: "Hubungkan huruf besar dengan gambar yang awalannya sama!",
+    thumbnail: "grapes",
+    gameType: "picture-match",
+    config: {
+      question: "Pasangkan huruf dengan gambarnya!",
+      pairs: [
+        {
+          id: "g",
+          left: { id: "lg", label: "Huruf G", letter: "G", color: "#5AA9E6" },
+          right: { id: "rg", label: "Gajah", illustration: "elephant" },
+        },
+        {
+          id: "j",
+          left: { id: "lj", label: "Huruf J", letter: "J", color: "#FF9F1C" },
+          right: { id: "rj", label: "Jeruk", illustration: "orange" },
+        },
+        {
+          id: "s",
+          left: { id: "ls", label: "Huruf S", letter: "S", color: "#3BB273" },
+          right: { id: "rs", label: "Semangka", illustration: "watermelon" },
+        },
+      ],
+    },
+    feedbackCorrect: "Hebat! G-Gajah, J-Jeruk, S-Semangka!",
+    feedbackIncorrect: "Coba ucapkan nama gambar di sebelah kanan ya!",
+  },
+  {
+    id: "literacy-006",
+    category: "literacy",
+    title: "Kenali Huruf O, U, E",
+    level: 2,
+    instruction: "Ayo kenali huruf vokal sambil mendengarkan suaranya!",
+    thumbnail: "sun",
+    gameType: "listen-choose",
+    rounds: [
+      {
+        question: "Dengarkan suaranya, mana huruf O?",
+        spokenText: "Huruf O, seperti lingkaran bulat!",
+        options: [
+          { id: "o", label: "Huruf O", letter: "O", color: "#FF7B6B" },
+          { id: "i", label: "Huruf I", letter: "I", color: "#5AA9E6" },
+          { id: "u", label: "Huruf U", letter: "U", color: "#4ECDC4" },
+        ],
+        correctId: "o",
+      },
+      {
+        question: "Sekarang cari huruf U!",
+        spokenText: "Huruf U, seperti cangkir tersenyum!",
+        options: [
+          { id: "e", label: "Huruf E", letter: "E", color: "#9B72CF" },
+          { id: "u", label: "Huruf U", letter: "U", color: "#4ECDC4" },
+          { id: "a", label: "Huruf A", letter: "A", color: "#FFB703" },
+        ],
+        correctId: "u",
+      },
+    ],
+    feedbackCorrect: "Cerdas! Kamu mengenali huruf O dan U!",
+    feedbackIncorrect: "Perhatikan bentuknya: O bulat, U melengkung seperti mangkuk!",
+  },
+  {
+    id: "literacy-007",
+    category: "literacy",
+    title: "Cerita Kiki di Taman",
+    level: 2,
+    instruction: "Dengarkan cerita pendek dari Kiki lalu jawab pertanyaannya!",
+    thumbnail: "flower",
+    gameType: "tap-answer",
+    rounds: [
+      {
+        question: "Apa yang ditemukan Kiki di taman?",
+        visual: {
+          kind: "story",
+          illustration: "lala-butterfly",
+          storyText:
+            "Pagi ini Kiki jalan-jalan ke taman bunga. Di sana Kiki bertemu Lala si Kupu-kupu yang cantik!",
+        },
+        options: [
+          { id: "kupu", label: "Kupu-kupu", illustration: "lala-butterfly" },
+          { id: "mobil", label: "Mobil", illustration: "car" },
+          { id: "ikan", label: "Ikan", illustration: "fish" },
+        ],
+        correctId: "kupu",
+      },
+    ],
+    feedbackCorrect: "Betul! Kiki bertemu Lala si Kupu-kupu di taman!",
+    feedbackIncorrect: "Yuk dengarkan cerita Kiki sekali lagi!",
+  },
+  {
+    id: "literacy-008",
+    category: "literacy",
+    title: "Huruf Akhir Kucing & Anjing",
+    level: 3,
+    instruction: "Kenali huruf awal hewan-hewan lucu di sekitar kita!",
+    thumbnail: "dog",
+    gameType: "tap-answer",
+    rounds: [
+      {
+        question: "Anjing dimulai dengan huruf apa?",
+        visual: { kind: "illustration", illustration: "dog", caption: "ANJING" },
+        options: [
+          { id: "a", label: "A", letter: "A", color: "#FF7B6B" },
+          { id: "d", label: "D", letter: "D", color: "#5AA9E6" },
+          { id: "z", label: "Z", letter: "Z", color: "#9B72CF" },
+        ],
+        correctId: "a",
+      },
+      {
+        question: "Singa dimulai dengan huruf apa?",
+        visual: { kind: "illustration", illustration: "lion", caption: "SINGA" },
+        options: [
+          { id: "p", label: "P", letter: "P", color: "#4ECDC4" },
+          { id: "s", label: "S", letter: "S", color: "#FFB703" },
+          { id: "r", label: "R", letter: "R", color: "#FF7B6B" },
+        ],
+        correctId: "s",
+      },
+    ],
+    feedbackCorrect: "Hebat! A untuk Anjing, S untuk Singa!",
+    feedbackIncorrect: "Lihat huruf paling depan pada tulisannya ya!",
+  },
+  {
+    id: "literacy-009",
+    category: "literacy",
+    title: "Cerita Hujan & Pelangi",
+    level: 3,
+    instruction: "Ayo simak cerita singkat tentang cuaca hari ini!",
+    thumbnail: "rainbow",
+    gameType: "tap-answer",
+    rounds: [
+      {
+        question: "Apa yang muncul di langit setelah hujan berhenti?",
+        visual: {
+          kind: "story",
+          illustration: "rainbow",
+          storyText:
+            "Tadi turun hujan rintik-rintik. Sekarang matahari bersinar lagi dan muncul pelangi warna-warni di langit!",
+        },
+        options: [
+          { id: "pelangi", label: "Pelangi", illustration: "rainbow" },
+          { id: "bulan", label: "Bulan", illustration: "moon" },
+          { id: "kasur", label: "Kasur", illustration: "bed" },
+        ],
+        correctId: "pelangi",
+      },
+    ],
+    feedbackCorrect: "Benar! Pelangi indah muncul setelah hujan!",
+    feedbackIncorrect: "Dengarkan lagi cerita pendeknya yuk!",
+  },
+  {
+    id: "literacy-010",
+    category: "literacy",
+    title: "Kenali Namamu Sendiri!",
+    level: 1,
+    instruction: "Ayo kenali kartu namamu sendiri bersama Ayah atau Ibu!",
+    thumbnail: "say-thanks",
+    gameType: "tap-answer",
+    rounds: [
+      {
+        question: "Halo teman kecil! Yang mana tulisan nama panggilanmu?",
+        visual: { kind: "child-name" },
+        usesChildName: true,
+        options: [
+          { id: "kiki", label: "Kiki", color: "#4ECDC4" },
+          { id: "bobi", label: "Bobi", color: "#FFD166" },
+          { id: "sisi", label: "Sisi", color: "#FF85A1" },
+        ],
+        correctId: "kiki",
+      },
+    ],
+    feedbackCorrect: "Hore! Kamu mengenali kartu namamu dengan hebat!",
+    feedbackIncorrect: "Coba lihat huruf pertama pada namamu ya!",
+    hintText: "Orang tua dapat mengisi nama panggilan anak di Area Orang Tua.",
+  },
+];
