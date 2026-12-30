@@ -24,6 +24,45 @@ export type GameType =
   | "simple-puzzle"
   | "sorting-game";
 
+/**
+ * Ilustrasi emoji Unicode (versi <= 11, aman di tablet Android lama).
+ * Dirender oleh <Illustration /> sebagai teks di dalam SVG. Tambahkan entri baru di sini.
+ */
+export const EMOJI_ILLUSTRATIONS = {
+  // buah & sayur
+  pineapple: "🍍", mango: "🥭", coconut: "🥥", lemon: "🍋", pear: "🍐", peach: "🍑", cherry: "🍒", melon: "🍈",
+  kiwi: "🥝", cucumber: "🥒", potato: "🥔", onion: "🧅", "leafy-greens": "🥬", chili: "🌶️", peanut: "🥜",
+  // makanan & minuman
+  "rice-bowl": "🍚", noodles: "🍜", bread: "🍞", egg: "🥚", milk: "🥛", cookie: "🍪", cupcake: "🧁", drink: "🥤", "fried-egg": "🍳",
+  // hewan
+  goat: "🐐", chicken: "🐔", rooster: "🐓", sheep: "🐑", horse: "🐎", turtle: "🐢", giraffe: "🦒", tiger: "🐅",
+  "tropical-fish": "🐠", octopus: "🐙", crab: "🦀", dolphin: "🐬", whale: "🐋", bee: "🐝", ant: "🐜", caterpillar: "🐛",
+  snail: "🐌", ladybug: "🐞", mouse: "🐭", owl: "🦉", parrot: "🦜", buffalo: "🐃", crocodile: "🐊", deer: "🦌",
+  squirrel: "🐿️", swan: "🦢", peacock: "🦚", lizard: "🦎",
+  // kendaraan
+  motorcycle: "🏍️", scooter: "🛵", tractor: "🚜", ambulance: "🚑", "fire-truck": "🚒", "police-car": "🚓", taxi: "🚕",
+  helicopter: "🚁", rocket: "🚀", sailboat: "⛵", ship: "🚢", truck: "🚚", "traffic-light": "🚦",
+  // orang & tubuh
+  police: "👮", builder: "👷", tongue: "👅", tooth: "🦷", leg: "🦵",
+  // pakaian
+  pants: "👖", cap: "🧢", socks: "🧦", gloves: "🧤", backpack: "🎒", glasses: "👓", coat: "🧥",
+  // rumah
+  door: "🚪", key: "🔑", lamp: "💡", television: "📺", broom: "🧹", shower: "🚿", bathtub: "🛁", bell: "🔔",
+  fork: "🍴", bowl: "🥣", scissors: "✂️", crayon: "🖍️", "laundry-basket": "🧺", sofa: "🛋️",
+  // alam
+  "palm-tree": "🌴", sunflower: "🌻", rose: "🌹", leaf: "🍃", mountain: "⛰️", "sea-wave": "🌊", beach: "🏖️",
+  volcano: "🌋", lightning: "⚡", droplet: "💧", "rice-plant": "🌾", seedling: "🌱", herb: "🌿",
+  // mainan & musik
+  trumpet: "🎺", guitar: "🎸", piano: "🎹", "puzzle-piece": "🧩", bricks: "🧱", gift: "🎁",
+  // wajah & isyarat
+  "face-surprised": "😲", "face-sleepy": "😴", "face-cry": "😢", "face-smile": "🙂", "face-love": "🥰", "face-calm": "😌",
+  "thumbs-up": "👍", "wave-hand": "👋", "clap-hands": "👏", hug: "🤗", heart: "❤️",
+  // lain-lain
+  wind: "💨", thermometer: "🌡️", "stop-sign": "🛑",
+} as const;
+
+export type EmojiIllustrationId = keyof typeof EMOJI_ILLUSTRATIONS;
+
 export type IllustrationId =
   | "kiki-bunny"
   | "bobi-bear"
@@ -114,7 +153,21 @@ export type IllustrationId =
   | "wake-up"
   | "sleep"
   | "eat-meal"
-  | "play-park";
+  | "play-park"
+  | "mouth"
+  | "doctor"
+  | "teacher"
+  | "farmer"
+  | "seed"
+  | "sprout"
+  | "trash-bin"
+  | "rambutan"
+  | "salak"
+  | "manggis"
+  | "becak"
+  | "bajaj"
+  | "kite"
+  | EmojiIllustrationId;
 
 export type AnimalSoundId =
   | "cat"
@@ -238,7 +291,14 @@ export interface TraceConfig {
     | "number-1"
     | "number-2"
     | "number-3"
-    | "connect-dots";
+    | "connect-dots"
+    | "line-diagonal-up"
+    | "line-diagonal-down"
+    | "arch"
+    | "letter-v"
+    | "letter-z"
+    | "letter-l"
+    | "maze-s";
   startIllustration?: IllustrationId;
   endIllustration?: IllustrationId;
   color?: string;
@@ -301,9 +361,19 @@ export interface BaseActivity {
   feedbackCorrect: string;
   feedbackIncorrect: string;
   hintText?: string;
+  /** Tujuan belajar singkat (untuk orang tua). Opsional pada konten lama. */
+  learningObjective?: string;
+  /** Label tema, mis. "buah-lokal". Opsional pada konten lama. */
+  tags?: string[];
 }
 
 export type Activity = BaseActivity & ActivityPayload;
+
+/** Ringkasan ringan untuk beranda, halaman kategori, dan dasbor (tanpa data permainan). */
+export type ActivitySummary = Pick<
+  BaseActivity,
+  "id" | "category" | "title" | "level" | "instruction" | "thumbnail"
+>;
 
 export interface CategoryInfo {
   id: CategoryId;
