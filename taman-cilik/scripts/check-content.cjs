@@ -172,8 +172,14 @@ const gt = {};
 ALL_ACTIVITIES.forEach((a) => { gt[a.gameType] = (gt[a.gameType] || 0) + 1; });
 
 // ---------- 6. Katalog ringan harus mutakhir ----------
-const cat = spawnSync(process.execPath, [path.join(__dirname, "generate-catalog.cjs"), "--check"], { encoding: "utf8" });
-if (cat.status !== 0) errors.push("katalog ringan usang: jalankan npm run generate:catalog");
+// Katalog usang bukan kesalahan konten: diperbarui otomatis (build juga membuatnya ulang lewat "prebuild").
+const catScript = path.join(__dirname, "generate-catalog.cjs");
+const cat = spawnSync(process.execPath, [catScript, "--check"], { encoding: "utf8" });
+if (cat.status !== 0) {
+  const regen = spawnSync(process.execPath, [catScript], { encoding: "utf8" });
+  if (regen.status === 0) warnings.push("katalog ringan usang, sudah dibuat ulang otomatis. Simpan versi barunya (src/data/catalog.generated.ts) ke repo.");
+  else errors.push("katalog ringan usang dan gagal dibuat ulang: " + (regen.stderr || regen.stdout));
+}
 
 console.log(rows.join("\n"));
 console.log(`TOTAL ${ALL_ACTIVITIES.length} aktivitas (lama ${legacy.size}, baru ${NEW.length}/500)`);
